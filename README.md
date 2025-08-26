@@ -1,93 +1,64 @@
-# StepperTestBox
+# Stepper Motor Control Test Box
 
+![Alt text](Images.png?raw=true "Operation")
 
+### About
 
-## Getting started
+This test box allows one to control and test stepper motors in or out of a system, and to test system mechanics without having control boards installed or complete systems.  The built-in LED on pin13 is used as a heartbeat LED, flashing with a blink rate of 1 Hz.  No serial data is sent over usb, and the USB connection is not used in the device.  Loop timing on the 16 MHz Arduino is about 500 us, so it can't do high speeds with more microsteps (like 1:16) and may skip.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Controls
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+* Green - "Run" button, tells the controller to issue pulses to the stepper driver
+* Red - "Stop" button, stops the motor
+* Black (short press) - "Direction", changes the direction of rotation for the motor
+* Black (long press) - "Microsteps", changes the microstepping for the motor driver
+* Knob - "Speed", changes the speed from 0 to 100% (whole numbers, 0 to 300 RPM at 1:1 microstepping)
 
-## Add your files
+### Output
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Motor will rotate, put a flag on it to see direction and speed easily
+LCD screen shows microstep setting, speed percent, number of steps (n), and direction of rotation.
+Backlight colors:
+* Green for "run"
+* Red for "stop"
+* Yellow for "run" if speed is 0%.
+
+LCD screen sample:
+
+  ```
+  uSteps: 1/16     67%
+  n:        722345 r:o
+  ```
+
+### Compiling Software
+
+This program may be built and uploaded to Arduino Nano using PlatformIO or Arduino (tested in both).  PlatformIO was used with the -O3 option (because Arduino IDE lacks this) to optimize the code for speed prior to upload.
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/stochasticeagle-public/electronics/steppertestbox.git
-git branch -M master
-git push -uf origin master
+RAM:   [==        ]  15.1% (used 309 bytes from 2048 bytes)
+Flash: [===       ]  27.1% (used 8336 bytes from 30720 bytes)
 ```
 
-## Integrate with your tools
+### Parts
 
-- [ ] [Set up project integrations](https://gitlab.com/stochasticeagle-public/electronics/steppertestbox/-/settings/integrations)
+* Arduino Nano
+* Stepper motor driver
+* Pin headers
+* 16x2 character LCD (RGB backlight, otherwise use RGB LED with circuit modifications)
+* Buttons
+* Potentiometer with knob (10 K ohm)
+* Trimmer potentionmeter (10 K ohm, small)
+* 33 ohm resistor (red LED current balancing, others may or may not be needed depending on LED setup)
+* Logic Power Supply:
+    * LM7805, heatsink, Capacitors (100 uF / 50 WVDC, 10 uF, and 10 nF ("104" ceramic pancake))
+    * Or adjustable DC-DC voltage regulator setup with 100 uF / 50 WVDC input capacitor
+* Wires
+* Prototyping boards or custom PCB
+* Project box (optional, breadboard use possible)
+* 9V to 30V DC Power Supply (for motor power and voltage regulator supply)
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Circuit Diagram
 
-## Test and Deploy
+![Alt text](CircuitDiagram.png?raw=true "Circuit Diagram")
 
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
